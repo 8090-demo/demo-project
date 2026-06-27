@@ -32,7 +32,7 @@ function AppContent() {
         <Sidebar />
 
         {/* Main content */}
-        <main className={`flex-1 min-h-screen border-x border-white/10 ${showRightSidebar ? 'max-w-[600px]' : 'max-w-full'}`}>
+        <main className={`flex-1 min-h-screen border-x border-white/[0.08] ${showRightSidebar ? 'max-w-[600px]' : 'max-w-full'}`}>
           {pageComponent}
         </main>
 

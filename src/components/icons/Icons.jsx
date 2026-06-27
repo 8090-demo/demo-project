@@ -44,7 +44,7 @@ export const HeartIcon = ({ filled }) => (
   </svg>
 );
 
-export const RetweetIcon = ({ filled }) => (
+export const RetweetIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <polyline points="17 1 21 5 17 9"/>
     <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
@@ -69,9 +69,25 @@ export const ShareIcon = () => (
   </svg>
 );
 
-export const XLogo = () => (
-  <svg width="28" height="28" viewBox="0 0 300 300" fill="currentColor">
-    <path d="M178.57 127.15 290.27 0h-26.46l-97.03 110.38L89.34 0H0l117.13 166.93L0 300.25h26.46l102.4-116.59 81.8 116.59h89.34M36.01 19.54H76.66l187.13 262.13h-40.66"/>
+/* 8090 pixel-art block logo — matches the brand's inverted grid glyph style */
+export const Logo8090 = () => (
+  <svg width="66" height="24" viewBox="0 0 66 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    {/* 8 */}
+    <rect x="0" y="0" width="14" height="24" rx="1.5" fill="white"/>
+    <rect x="2" y="2" width="4" height="8" rx="0.5" fill="#1a1a1a"/>
+    <rect x="8" y="2" width="4" height="8" rx="0.5" fill="#1a1a1a"/>
+    <rect x="2" y="14" width="4" height="8" rx="0.5" fill="#1a1a1a"/>
+    <rect x="8" y="14" width="4" height="8" rx="0.5" fill="#1a1a1a"/>
+    {/* 0 */}
+    <rect x="17" y="0" width="14" height="24" rx="1.5" fill="white"/>
+    <rect x="19.5" y="2" width="9" height="20" rx="0.5" fill="#1a1a1a"/>
+    {/* 9 */}
+    <rect x="34" y="0" width="14" height="24" rx="1.5" fill="white"/>
+    <rect x="36.5" y="2" width="9" height="11" rx="0.5" fill="#1a1a1a"/>
+    <rect x="36.5" y="15" width="4" height="7" rx="0.5" fill="#1a1a1a"/>
+    {/* 0 */}
+    <rect x="51" y="0" width="14" height="24" rx="1.5" fill="white"/>
+    <rect x="53.5" y="2" width="9" height="20" rx="0.5" fill="#1a1a1a"/>
   </svg>
 );
 
@@ -93,7 +109,7 @@ export const EmojiIcon = () => (
 );
 
 export const VerifiedIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="#1d9bf0">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
     <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
   </svg>
 );

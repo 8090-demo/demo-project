@@ -30,23 +30,23 @@ export default function ComposeTweet() {
   };
 
   const progress = Math.min((content.length / MAX_CHARS) * 100, 100);
-  const strokeColor = remaining < 0 ? '#f4212e' : remaining < 20 ? '#ffd400' : '#1d9bf0';
+  const strokeColor = remaining < 0 ? '#f4212e' : remaining < 20 ? '#ffd400' : '#ffffff';
   const r = 10;
   const circumference = 2 * Math.PI * r;
   const dash = (progress / 100) * circumference;
 
   return (
-    <div className="border-b border-white/10 px-4 py-3">
+    <div className="border-b border-white/[0.08] px-4 py-3">
       <div className="flex gap-3">
         <img
           src={currentUser.avatar}
           alt={currentUser.name}
-          className="w-10 h-10 rounded-full bg-gray-700 flex-shrink-0"
+          className="w-10 h-10 rounded-full bg-[#2a2a2a] flex-shrink-0"
         />
         <div className="flex-1">
           <textarea
-            className="w-full bg-transparent resize-none text-xl placeholder-gray-600 text-white mt-2"
-            placeholder="What is happening?!"
+            className="w-full bg-transparent resize-none text-xl placeholder-[#555] text-white mt-2"
+            placeholder="What are you building?"
             rows={focused ? 4 : 2}
             maxLength={MAX_CHARS + 50}
             value={content}
@@ -55,8 +55,8 @@ export default function ComposeTweet() {
           />
 
           {image && (
-            <div className="relative mt-2 rounded-2xl overflow-hidden">
-              <img src={image} alt="preview" className="max-h-64 w-full object-cover rounded-2xl" />
+            <div className="relative mt-2 rounded-xl overflow-hidden">
+              <img src={image} alt="preview" className="max-h-64 w-full object-cover rounded-xl" />
               <button
                 onClick={() => setImage(null)}
                 className="absolute top-2 right-2 bg-black/70 text-white rounded-full w-7 h-7 flex items-center justify-center hover:bg-black/90 text-lg font-bold"
@@ -66,16 +66,16 @@ export default function ComposeTweet() {
             </div>
           )}
 
-          <div className={`flex items-center justify-between mt-3 pt-3 border-t border-white/10 ${focused ? '' : 'hidden'}`}>
-            <div className="flex items-center gap-1 text-sky-500">
+          <div className={`flex items-center justify-between mt-3 pt-3 border-t border-white/[0.08] ${focused ? '' : 'hidden'}`}>
+            <div className="flex items-center gap-1 text-white/60">
               <button
-                className="p-2 rounded-full hover:bg-sky-500/10 transition-colors"
+                className="p-2 rounded-full hover:bg-white/10 transition-colors"
                 onClick={() => fileRef.current?.click()}
               >
                 <ImageIcon />
                 <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleImage} />
               </button>
-              <button className="p-2 rounded-full hover:bg-sky-500/10 transition-colors">
+              <button className="p-2 rounded-full hover:bg-white/10 transition-colors">
                 <EmojiIcon />
               </button>
             </div>
@@ -84,7 +84,7 @@ export default function ComposeTweet() {
               {content.length > 0 && (
                 <div className="relative w-8 h-8 flex items-center justify-center">
                   <svg width="32" height="32" viewBox="0 0 28 28" className="-rotate-90">
-                    <circle cx="14" cy="14" r={r} fill="none" stroke="#2f3336" strokeWidth="2.5" />
+                    <circle cx="14" cy="14" r={r} fill="none" stroke="#333" strokeWidth="2.5" />
                     <circle
                       cx="14" cy="14" r={r}
                       fill="none"
@@ -95,7 +95,7 @@ export default function ComposeTweet() {
                     />
                   </svg>
                   {remaining <= 20 && (
-                    <span className={`absolute text-[10px] font-bold ${remaining < 0 ? 'text-red-500' : 'text-gray-400'}`}>
+                    <span className={`absolute text-[10px] font-bold ${remaining < 0 ? 'text-red-500' : 'text-[#aaa]'}`}>
                       {remaining}
                     </span>
                   )}
@@ -104,7 +104,7 @@ export default function ComposeTweet() {
               <button
                 disabled={!canPost}
                 onClick={handlePost}
-                className="bg-sky-500 hover:bg-sky-400 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold px-4 py-1.5 rounded-full transition-colors text-sm"
+                className="bg-white hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed text-[#1a1a1a] font-bold px-4 py-1.5 rounded-full transition-colors text-sm"
               >
                 Post
               </button>
@@ -116,7 +116,7 @@ export default function ComposeTweet() {
               <button
                 disabled={!canPost}
                 onClick={handlePost}
-                className="bg-sky-500 hover:bg-sky-400 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold px-4 py-1.5 rounded-full transition-colors text-sm"
+                className="bg-white hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed text-[#1a1a1a] font-bold px-4 py-1.5 rounded-full transition-colors text-sm"
               >
                 Post
               </button>
