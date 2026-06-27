@@ -13,7 +13,7 @@ export default function TweetCard({ tweet }) {
 
   return (
     <article
-      className="flex gap-3 px-4 py-3 border-b border-white/10 hover:bg-white/[0.02] transition-colors cursor-pointer"
+      className="flex gap-3 px-4 py-3 border-b border-white/[0.08] hover:bg-white/[0.02] transition-colors cursor-pointer"
       onClick={() => navigateTo('profile', author.id)}
     >
       {/* Avatar */}
@@ -21,7 +21,7 @@ export default function TweetCard({ tweet }) {
         <img
           src={author.avatar}
           alt={author.name}
-          className="w-10 h-10 rounded-full bg-gray-700 hover:opacity-90 transition-opacity"
+          className="w-10 h-10 rounded-full bg-[#2a2a2a] hover:opacity-90 transition-opacity"
         />
       </div>
 
@@ -29,17 +29,17 @@ export default function TweetCard({ tweet }) {
         {/* Header */}
         <div className="flex items-center gap-1 flex-wrap">
           <span
-            className="font-bold hover:underline cursor-pointer"
+            className="font-bold text-white hover:underline cursor-pointer"
             onClick={e => { e.stopPropagation(); navigateTo('profile', author.id); }}
           >
             {author.name}
           </span>
           {author.verified && <VerifiedIcon />}
-          <span className="text-gray-500">@{author.handle}</span>
-          <span className="text-gray-500">·</span>
-          <span className="text-gray-500 text-sm">{timeAgo(tweet.timestamp)}</span>
+          <span className="text-[#777]">@{author.handle}</span>
+          <span className="text-[#777]">·</span>
+          <span className="text-[#777] text-sm">{timeAgo(tweet.timestamp)}</span>
           <button
-            className="ml-auto text-gray-500 hover:text-sky-400 p-1 rounded-full hover:bg-sky-400/10 transition-colors"
+            className="ml-auto text-[#777] hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors"
             onClick={e => e.stopPropagation()}
           >
             <DotsIcon />
@@ -47,11 +47,11 @@ export default function TweetCard({ tweet }) {
         </div>
 
         {/* Content */}
-        <p className="mt-1 text-[15px] leading-normal whitespace-pre-wrap break-words">{tweet.content}</p>
+        <p className="mt-1 text-[15px] leading-normal whitespace-pre-wrap break-words text-[#e8e8e8]">{tweet.content}</p>
 
         {/* Image */}
         {tweet.image && (
-          <div className="mt-3 rounded-2xl overflow-hidden border border-white/10">
+          <div className="mt-3 rounded-xl overflow-hidden border border-white/10">
             <img src={tweet.image} alt="tweet media" className="w-full max-h-80 object-cover" />
           </div>
         )}
@@ -64,7 +64,7 @@ export default function TweetCard({ tweet }) {
           <ActionBtn
             icon={<ReplyIcon />}
             count={tweet.replies}
-            hoverColor="hover:text-sky-400 hover:bg-sky-400/10"
+            hoverColor="hover:text-white hover:bg-white/10"
           />
           <ActionBtn
             icon={<RetweetIcon />}
@@ -84,7 +84,7 @@ export default function TweetCard({ tweet }) {
           />
           <ActionBtn
             icon={<ShareIcon />}
-            hoverColor="hover:text-sky-400 hover:bg-sky-400/10"
+            hoverColor="hover:text-white hover:bg-white/10"
           />
         </div>
       </div>
@@ -95,7 +95,7 @@ export default function TweetCard({ tweet }) {
 function ActionBtn({ icon, count, active, activeColor, hoverColor, onClick }) {
   return (
     <button
-      className={`flex items-center gap-1.5 text-gray-500 transition-colors rounded-full p-2 ${hoverColor} ${active ? activeColor : ''}`}
+      className={`flex items-center gap-1.5 text-[#777] transition-colors rounded-full p-2 ${hoverColor} ${active ? activeColor : ''}`}
       onClick={onClick}
     >
       {icon}

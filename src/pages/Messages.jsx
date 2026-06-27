@@ -14,12 +14,11 @@ export default function Messages() {
       [selected]: [...(prev[selected] || []), { text: input.trim(), from: 'me', time: new Date().toISOString() }],
     }));
     setInput('');
-    // Fake reply after 1s
     setTimeout(() => {
       setMessages(prev => ({
         ...prev,
         [selected]: [...(prev[selected] || []), {
-          text: '👋 Hey! (This is a demo reply)',
+          text: 'Thanks for reaching out! The team at 8090 will get back to you shortly.',
           from: 'them',
           time: new Date().toISOString(),
         }],
@@ -30,22 +29,22 @@ export default function Messages() {
   const thread = messages[selected] || [];
 
   return (
-    <div className="flex h-[calc(100vh-0px)]">
+    <div className="flex h-screen">
       {/* Conversation list */}
-      <div className="w-64 border-r border-white/10 flex flex-col">
-        <div className="sticky top-0 bg-black/80 backdrop-blur-md border-b border-white/10 px-4 py-4">
-          <h1 className="font-bold text-xl">Messages</h1>
+      <div className="w-64 border-r border-white/[0.08] flex flex-col">
+        <div className="sticky top-0 bg-[#1a1a1a]/80 backdrop-blur-md border-b border-white/[0.08] px-4 py-4">
+          <h1 className="font-bold text-xl text-white">Messages</h1>
         </div>
         {users.slice(0, 4).map(u => (
           <button
             key={u.id}
             onClick={() => setSelected(u.id)}
-            className={`flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-colors text-left border-b border-white/5 ${selected === u.id ? 'bg-white/5' : ''}`}
+            className={`flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-colors text-left border-b border-white/[0.06] ${selected === u.id ? 'bg-white/5' : ''}`}
           >
-            <img src={u.avatar} alt={u.name} className="w-10 h-10 rounded-full bg-gray-700 flex-shrink-0" />
+            <img src={u.avatar} alt={u.name} className="w-10 h-10 rounded-full bg-[#2a2a2a] flex-shrink-0" />
             <div className="min-w-0">
-              <div className="font-bold text-sm truncate">{u.name}</div>
-              <div className="text-gray-500 text-xs truncate">@{u.handle}</div>
+              <div className="font-bold text-sm truncate text-white">{u.name}</div>
+              <div className="text-[#666] text-xs truncate">@{u.handle}</div>
             </div>
           </button>
         ))}
@@ -55,13 +54,13 @@ export default function Messages() {
       <div className="flex-1 flex flex-col">
         {selected ? (
           <>
-            <div className="sticky top-0 bg-black/80 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center gap-3">
+            <div className="sticky top-0 bg-[#1a1a1a]/80 backdrop-blur-md border-b border-white/[0.08] px-4 py-3 flex items-center gap-3">
               {(() => {
                 const u = users.find(x => x.id === selected);
                 return u ? (
                   <>
-                    <img src={u.avatar} alt={u.name} className="w-8 h-8 rounded-full bg-gray-700" />
-                    <span className="font-bold">{u.name}</span>
+                    <img src={u.avatar} alt={u.name} className="w-8 h-8 rounded-full bg-[#2a2a2a]" />
+                    <span className="font-bold text-white">{u.name}</span>
                   </>
                 ) : null;
               })()}
@@ -69,21 +68,21 @@ export default function Messages() {
 
             <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-3">
               {thread.length === 0 && (
-                <p className="text-center text-gray-500 text-sm mt-8">Say hello! This is the beginning of your conversation.</p>
+                <p className="text-center text-[#555] text-sm mt-8">Say hello! This is the beginning of your conversation.</p>
               )}
               {thread.map((m, i) => (
                 <div key={i} className={`flex ${m.from === 'me' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-xs px-4 py-2 rounded-2xl text-sm ${m.from === 'me' ? 'bg-sky-500 text-white' : 'bg-[#202327] text-white'}`}>
+                  <div className={`max-w-xs px-4 py-2 rounded-2xl text-sm ${m.from === 'me' ? 'bg-white text-[#1a1a1a] font-medium' : 'bg-[#252525] text-white'}`}>
                     {m.text}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="px-4 py-3 border-t border-white/10">
+            <div className="px-4 py-3 border-t border-white/[0.08]">
               <div className="flex items-center gap-2">
                 <input
-                  className="flex-1 bg-[#202327] rounded-full px-4 py-2 text-sm placeholder-gray-500 text-white border border-transparent focus:border-sky-500 transition-colors"
+                  className="flex-1 bg-[#252525] rounded-full px-4 py-2 text-sm placeholder-[#555] text-white border border-transparent focus:border-white/40 transition-colors"
                   placeholder="Start a new message"
                   value={input}
                   onChange={e => setInput(e.target.value)}
@@ -92,7 +91,7 @@ export default function Messages() {
                 <button
                   onClick={send}
                   disabled={!input.trim()}
-                  className="p-2 rounded-full bg-sky-500 hover:bg-sky-400 disabled:opacity-50 disabled:cursor-not-allowed text-white transition-colors"
+                  className="p-2 rounded-full bg-white hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed text-[#1a1a1a] transition-colors"
                 >
                   <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <line x1="22" y1="2" x2="11" y2="13"/>
@@ -104,10 +103,14 @@ export default function Messages() {
           </>
         ) : (
           <div className="flex-1 flex items-center justify-center">
-            <div className="text-center">
-              <div className="text-5xl mb-4">💬</div>
-              <p className="text-2xl font-bold mb-2">Select a message</p>
-              <p className="text-gray-500">Choose from your existing conversations, or start a new one.</p>
+            <div className="text-center px-8">
+              <div className="w-16 h-16 mx-auto mb-6 bg-[#252525] rounded-2xl flex items-center justify-center">
+                <svg width="32" height="32" fill="none" stroke="white" strokeWidth="1.5" viewBox="0 0 24 24">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <p className="text-2xl font-bold text-white mb-2">Select a message</p>
+              <p className="text-[#666]">Choose from your existing conversations, or start a new one.</p>
             </div>
           </div>
         )}
